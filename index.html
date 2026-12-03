@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demostración JULEX</title>
+<style>
+  :root{
+    --crema:#f7f1e6; --papel:#fffaf1; --tinta:#1c1a17; --suave:#6b6258;
+    --linea:#e4d9c8; --acento:#d4552f; --verde:#1f7a4d; --ambar:#b7791f;
+    --sombra:0 24px 60px rgba(60,40,20,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background-image:radial-gradient(circle at 15% 0%,#fff8ea 0%,transparent 45%),radial-gradient(circle at 90% 20%,#f3e3cf 0%,transparent 40%);}
+  .aviso{background:var(--tinta);color:#f7f1e6;font-size:.78rem;text-align:center;padding:8px 14px;letter-spacing:.02em}
+  .aviso b{color:#ffc9a8}
+  header{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.1rem}
+  .hecho{font-size:.8rem;color:var(--suave);text-align:right}
+  main{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;padding:26px 0 54px}
+  .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--acento);font-weight:700;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 14px}
+  .sub{font-size:1.08rem;color:var(--suave);max-width:46ch;margin:0 0 20px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .pill{border:1px solid var(--linea);background:var(--papel);border-radius:999px;padding:7px 12px;font-size:.82rem;color:#4b4239}
+  .botones{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn.principal{background:var(--acento);color:#fff;box-shadow:0 10px 24px rgba(212,85,47,.28)}
+  .btn.secundario{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
+  .telefono{position:relative;display:flex;justify-content:center}
+  .marco{width:300px;border-radius:38px;background:#15130f;padding:10px;box-shadow:var(--sombra);transform:rotate(1.5deg)}
+  .pantalla{background:#0f0d0b;border-radius:30px;min-height:560px;padding:18px;color:#f7f1e6;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .pantalla .barra{display:flex;justify-content:space-between;font-size:.72rem;color:#a79d90;margin-bottom:10px}
+  .tarjeta{background:linear-gradient(160deg,#2a241d,#17130f);border:1px solid #3a3127;border-radius:22px;padding:18px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s,transform .35s}
+  .tarjeta.oculta{opacity:.35;transform:translateY(8px)}
+  .tarjeta .hola{font-size:.75rem;color:#b9ad9e;text-transform:uppercase;letter-spacing:.12em}
+  .tarjeta .nombre{font-family:Georgia,serif;font-size:1.55rem;margin:2px 0 0}
+  .sellos{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+  .sello{width:26px;height:26px;border-radius:50%;border:1px solid #5b4d3c;display:grid;place-items:center;font-size:.62rem;color:#c9b9a4}
+  .sello.hecho{background:#f2c14e;color:#241c10;border-color:#f2c14e;font-weight:800}
+  .cita{background:#1d1813;border:1px solid #3a3127;border-radius:12px;padding:10px 12px;font-size:.82rem;color:#d9ccba}
+  .cita b{display:block;color:#fff;font-size:.95rem;margin-top:2px}
+  .tap{margin-top:14px;width:100%;border:0;border-radius:14px;padding:14px;background:#f2c14e;color:#1b1408;font-weight:800;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .nfc{width:18px;height:18px;border:2px solid #1b1408;border-radius:50%;position:relative}
+  .nfc:after{content:"";position:absolute;inset:4px;border:2px solid #1b1408;border-radius:50%}
+  .seccion{padding:54px 0;border-top:1px solid var(--linea)}
+  .seccion h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.025em;margin:0 0 8px}
+  .seccion p.intro{color:var(--suave);max-width:65ch;margin:0 0 26px}
+  .rejilla{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  .panel{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(80,55,25,.07)}
+  .campo{margin-bottom:14px}
+  .campo label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);margin-bottom:6px;font-weight:700}
+  select,input{width:100%;padding:12px 13px;border:1px solid var(--linea);border-radius:11px;background:#fff;font:inherit;color:var(--tinta)}
+  .dias{display:flex;gap:8px;flex-wrap:wrap}
+  .dia{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:9px 13px;font-size:.85rem;cursor:pointer}
+  .dia.activo{border-color:var(--acento);box-shadow:0 0 0 2px rgba(212,85,47,.14)}
+  .horas{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .hora{border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;font-size:.85rem;cursor:pointer}
+  .hora.activo{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+  .confirmar{width:100%;margin-top:16px;background:var(--tinta);color:var(--crema);border:0;border-radius:12px;padding:14px;font-weight:750;font-size:.95rem;cursor:pointer}
+  .resultado{margin-top:12px;font-size:.9rem;color:var(--verde);min-height:22px}
+  .dueno{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .dato{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px}
+  .dato span{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--suave)}
+  .dato b{display:block;font-size:1.35rem;margin-top:4px;font-family:Georgia,serif;font-weight:500}
+  .cierre{text-align:center;padding:70px 20px 30px}
+  .cierre h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;margin:0 0 12px}
+  .cierre p{color:var(--suave);max-width:58ch;margin:0 auto 22px}
+  footer{max-width:1120px;margin:0 auto;padding:26px 24px 40px;border-top:1px solid var(--linea);color:var(--suave);font-size:.8rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .oculto{display:none}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:26px}.rejilla{grid-template-columns:1fr}.dueno{grid-template-columns:1fr 1fr}.marco{transform:none}.hecho{display:none}}
+  @media(max-width:520px){.dueno{grid-template-columns:1fr}.marco{width:100%;max-width:320px}}
+</style>
+</head>
+<body>
+<div class="aviso">Demostración gratuita creada por JULEX · <b>no es la web oficial de <span id="aviso-nombre">tu negocio</span></b> · datos de ejemplo</div>
+<header>
+  <div class="marca"><span class="logo">J</span> JULEX</div>
+  <div class="hecho">Demostración para <b id="cab-nombre">tu negocio</b><br>Agenda, tarjeta de socio y llavero NFC</div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="kicker">Así se vería tu negocio</p>
+      <h1 id="titulo">Tu negocio</h1>
+      <p class="sub">Tus clientes piden cita, ven sus sellos y vuelven. Tú tienes la agenda, la cola y la ficha en un solo sitio. Sin que el cliente instale nada.</p>
+      <div class="pills">
+        <span class="pill">Agenda y citas</span>
+        <span class="pill">Cola del día</span>
+        <span class="pill">Tarjeta de socio</span>
+        <span class="pill">Llavero NFC</span>
+        <span class="pill">Avisos</span>
+      </div>
+      <div class="botones">
+        <button class="btn principal" id="probar">Probar el llavero</button>
+        <a class="btn secundario" href="#reservar">Ver cómo reserva un cliente</a>
+      </div>
+      <p style="font-size:.82rem;color:var(--suave);margin-top:16px">25 €/mes + IVA · 10 llaveros incluidos en la primera mensualidad · sin alta · sin comisión por cita</p>
+    </div>
+    <div class="telefono">
+      <div class="marco"><div class="pantalla">
+        <div>
+          <div class="barra"><span>JULEX · <span id="tel-negocio">tu negocio</span></span><span>18:24</span></div>
+          <div class="tarjeta oculta" id="tarjeta">
+            <div>
+              <div class="hola">Tarjeta de socio</div>
+              <div class="nombre">María · clienta de ejemplo</div>
+              <div class="sellos" id="sellos"></div>
+              <div class="cita">Próxima cita<b>Jueves 5 · 18:30 · <span id="tel-servicio">Corte</span></b></div>
+            </div>
+            <div style="font-size:.72rem;color:#a79d90">7 de 10 sellos · premio a 3</div>
+          </div>
+          <div class="tarjeta" id="espera">
+            <div style="display:grid;place-items:center;height:100%;text-align:center;gap:10px">
+              <div class="nfc" style="width:54px;height:54px;border-color:#f2c14e"></div>
+              <div style="font-family:Georgia,serif;font-size:1.3rem">Acerca el llavero</div>
+              <div style="font-size:.82rem;color:#a79d90;max-width:200px">El cliente toca el chip con el móvil y abre su tarjeta. No instala ninguna app.</div>
+            </div>
+          </div>
+        </div>
+        <button class="tap" id="tap"><span class="nfc"></span> Toca el llavero</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="reservar">
+    <h2>Pedir cita, sin llamadas</h2>
+    <p class="intro">El cliente elige servicio, día y hora. La cita entra en la agenda del local y respeta los huecos reales. Esto es una simulación con datos de ejemplo.</p>
+    <div class="rejilla">
+      <div class="panel">
+        <div class="campo"><label for="servicio">Servicio</label><select id="servicio"></select></div>
+        <div class="campo"><label>Día</label><div class="dias" id="dias"></div></div>
+        <div class="campo"><label>Hora</label><div class="horas" id="horas"></div></div>
+        <button class="confirmar" id="confirmar">Solicitar cita</button>
+        <div class="resultado" id="resultado"></div>
+      </div>
+      <div class="panel">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);font-weight:700;margin-bottom:10px">Lo que ve el dueño</div>
+        <div class="dueno">
+          <div class="dato"><span>Cola de hoy</span><b>3</b></div>
+          <div class="dato"><span>Citas de hoy</span><b>8</b></div>
+          <div class="dato"><span>Sin volver +30d</span><b>12</b></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--suave);margin:14px 0 0">Cifras de ejemplo. En producción salen de la agenda y de las visitas reales del local.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>El llavero hace el trabajo</h2>
+    <p class="intro">El cliente no descarga nada. Acerca el llavero y ve su tarjeta, sus sellos y su próxima cita. Tú lo vinculas una vez desde el panel.</p>
+    <div class="dueno">
+      <div class="dato"><span>Sin app</span><b>0</b><small style="color:var(--suave)">instalaciones</small></div>
+      <div class="dato"><span>Tarjeta</span><b>1 toque</b><small style="color:var(--suave)">para abrirla</small></div>
+      <div class="dato"><span>Sellos</span><b>Automáticos</b><small style="color:var(--suave)">al cerrar la visita</small></div>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <h2>¿Lo vemos con tus servicios?</h2>
+    <p>Esta demo se ha montado con el nombre y el sector de tu negocio. Si quieres, la adaptamos a tus precios, tu horario y tu equipo, y te enseñamos el panel por dentro.</p>
+    <div class="botones" style="justify-content:center">
+      <a class="btn principal" href="https://julex.app/alta">Quiero probarlo</a>
+      <a class="btn secundario" href="https://julex.app">Ver JULEX</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>Demostración creada por JULEX para <b id="pie-nombre">tu negocio</b>. No es la web oficial. Datos y clientes de ejemplo.<br>Si quieres que la retire, escribe a gestionjulex@gmail.com.</div>
+  <div>JULEX · agenda, tarjeta de socio y llavero NFC<br><a href="https://julex.app" style="color:var(--acento)">julex.app</a></div>
+</footer>
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const nombre = (q.get('n') || 'Tu negocio').slice(0,90);
+  const sector = (q.get('s') || 'barberia').toLowerCase();
+  const direccion = (q.get('d') || '').slice(0,120);
+  const telefono = (q.get('p') || '').slice(0,30);
+
+  const SERVICIOS = {
+    barberia: [['Corte','18 €','30 min'],['Corte + barba','25 €','45 min'],['Niño','12 €','20 min']],
+    peluqueria: [['Corte','20 €','30 min'],['Color','45 €','90 min'],['Peinado','18 €','30 min']],
+    estetica: [['Facial','35 €','60 min'],['Depilación','20 €','30 min'],['Masaje','40 €','60 min']],
+    unas: [['Manicura','18 €','45 min'],['Pedicura','22 €','45 min'],['Semipermanente','25 €','60 min']],
+    tatuaje: [['Sesión','60 €','60 min'],['Diseño','30 €','30 min'],['Retoque','40 €','45 min']],
+    canina: [['Baño','20 €','45 min'],['Corte','30 €','60 min'],['Baño + corte','45 €','90 min']],
+    auto: [['Lavado','12 €','30 min'],['Lavado + aspirado','18 €','45 min'],['Detailing','60 €','120 min']],
+    taller: [['Revisión','30 €','30 min'],['Cambio de aceite','60 €','60 min'],['Neumáticos','40 €','45 min']],
+    otro: [['Servicio','25 €','30 min'],['Servicio largo','40 €','60 min'],['Consulta','15 €','20 min']]
+  };
+  const lista = SERVICIOS[sector] || SERVICIOS.otro;
+
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('aviso-nombre', nombre); set('cab-nombre', nombre); set('titulo', nombre);
+  set('tel-negocio', nombre); set('pie-nombre', nombre);
+  set('tel-servicio', lista[0][0]);
+  document.title = 'Demostración JULEX · ' + nombre;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (direccion || telefono) {
+    const sub = document.querySelector('.hecho');
+    if (sub) sub.innerHTML = 'Demostración para <b>' + esc(nombre) + '</b><br>' + [direccion, telefono].filter(Boolean).map(esc).join(' · ');
+  }
+
+  const sel = document.getElementById('servicio');
+  lista.forEach(([n,p,d], i) => {
+    const o = document.createElement('option');
+    o.value = String(i); o.textContent = n + ' · ' + p + ' · ' + d;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', () => set('tel-servicio', lista[Number(sel.value)][0]));
+
+  const dias = ['Hoy', 'Mañana', 'Pasado'];
+  const horas = ['10:00','11:30','13:00','17:00','18:30'];
+  const cDias = document.getElementById('dias');
+  const cHoras = document.getElementById('horas');
+  dias.forEach((d, i) => {
+    const b = document.createElement('button'); b.className = 'dia' + (i===0?' activo':''); b.type='button'; b.textContent = d;
+    b.onclick = () => { [...cDias.children].forEach(x=>x.classList.remove('activo')); b.classList.add('activo'); };
+    cDias.appendChild(b);
+  });
+  horas.forEach((h, i) => {
+    const b = document.createElement('button'); b.className = 'hora' + (i===3?' activo':''); b.type='button'; b.textContent = h;
+    b.onclick = () => { [...cHoras.children].forEach(x=>x.classList.remove('activo')); b.classList.add('activo'); };
+    cHoras.appendChild(b);
+  });
+
+  const sellos = document.getElementById('sellos');
+  for (let i=1;i<=10;i++){ const s=document.createElement('span'); s.className='sello'+(i<=7?' hecho':''); s.textContent=i<=7?'✓':''; sellos.appendChild(s); }
+
+  const tarjeta = document.getElementById('tarjeta');
+  const espera = document.getElementById('espera');
+  function tocar(){
+    tarjeta.classList.remove('oculta'); espera.classList.add('oculto');
+  }
+  document.getElementById('tap').onclick = tocar;
+  document.getElementById('probar').onclick = () => { tocar(); document.querySelector('.telefono').scrollIntoView({behavior:'smooth',block:'center'}); };
+
+  document.getElementById('confirmar').onclick = () => {
+    const s = lista[Number(sel.value)][0];
+    const dia = document.querySelector('.dia.activo')?.textContent || 'Hoy';
+    const hora = document.querySelector('.hora.activo')?.textContent || '18:30';
+    document.getElementById('resultado').textContent = 'Solicitud enviada: ' + s + ' · ' + dia + ' · ' + hora + '. En producción, la cita entra en la agenda del local.';
+  };
+})();
+</script>
+</body>
+</html>
