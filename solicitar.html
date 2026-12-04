@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Pedir demo · JULEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f5f0;--paper:#fdfcf9;--ink:#16170f;--ink-soft:#46473f;--muted:#606057;--line:#ded9cd;--bronze:#8a6a46;--olive:#3e4a35;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:450;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+  .marca{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:-.03em}
+  .marca span{color:var(--bronze);font-family:var(--sans);font-size:18px;vertical-align:2px}
+  .micro{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+  main{padding:54px 0 36px}
+  .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--bronze);font-weight:700;margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.024em;margin:0;max-width:18ch}
+  .lead{margin-top:16px;max-width:56ch;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+  form{margin-top:30px;background:var(--paper);border:1px solid var(--line);padding:20px}
+  label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-bottom:12px}
+  input,select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);background:var(--ivory);padding:10px 11px;font:13px var(--sans);color:var(--ink);outline:none}
+  input:focus,select:focus{border-color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:var(--ivory);padding:13px 20px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  .btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .nota{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:12px}
+  .lista{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+  .lista li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+  .lista li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bronze);margin-top:7px}
+  .precio{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink-soft)}
+  .precio b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:10px;line-height:1.6;color:var(--muted)}
+  a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca"><span>((</span> JULEX</div>
+    <div class="micro">Demo personalizada</div>
+  </header>
+  <main>
+    <div class="eyebrow">Sin registro · 20 segundos</div>
+    <h1>¿Quieres ver JULEX con tu negocio?</h1>
+    <p class="lead">Escribe el nombre y el oficio. Te llevo a una demo con tus servicios, tu tarjeta de socio y tu asistente. Después, si te encaja, vemos el alta.</p>
+
+    <form id="form">
+      <label>Nombre del negocio<input id="n" maxlength="90" required placeholder="Barbería Pablo" autocomplete="organization"></label>
+      <label>Oficio<select id="s">
+        <option value="barberia">Barbería</option>
+        <option value="peluqueria">Peluquería</option>
+        <option value="estetica">Centro de estética</option>
+        <option value="unas">Uñas</option>
+        <option value="tatuaje">Tatuaje</option>
+        <option value="canina">Peluquería canina</option>
+        <option value="auto">Lavado y estética del auto</option>
+        <option value="taller">Taller mecánico</option>
+        <option value="otro">Otro servicio</option>
+      </select></label>
+      <label>Ciudad o dirección (opcional)<input id="d" maxlength="140" placeholder="Alicante"></label>
+      <label>Teléfono (opcional)<input id="p" maxlength="30" placeholder="+34 600 000 000"></label>
+      <div class="acciones">
+        <button class="btn" type="submit">Ver mi demo</button>
+        <a class="btn sec" id="wa" href="https://wa.me/34642868261?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20JULEX." target="_blank" rel="noopener">Prefiero WhatsApp</a>
+      </div>
+      <p class="nota">La demo es un ejemplo con tus datos. No es la web oficial de tu negocio y no envía mensajes a tus clientes.</p>
+    </form>
+
+    <ul class="lista">
+      <li>El cliente pide cita hablando con el asistente; la cita cae en tu agenda.</li>
+      <li>Tarjeta de socio con sellos y llavero NFC; sin apps que instalar.</li>
+      <li>Agenda, cola y ficha en el mismo sitio; el Compañero te avisa de quién no vuelve.</li>
+      <li>Escaparate opcional con tus servicios y reserva.</li>
+    </ul>
+    <p class="precio"><b>25 €/mes + IVA</b> · 10 llaveros NFC incluidos · sin alta · sin comisión por cita.</p>
+  </main>
+  <footer>JULEX · agenda, tarjeta de socio y llavero NFC. Si quieres que retire una demo, escribe a gestionjulex@gmail.com.</footer>
+</div>
+<script>
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/34642868261?text=' + encodeURIComponent('Hola, quiero saber más sobre JULEX.');
+  document.getElementById('form').onsubmit = (e) => {
+    e.preventDefault();
+    const n = document.getElementById('n').value.trim();
+    const s = document.getElementById('s').value;
+    const d = document.getElementById('d').value.trim();
+    const p = document.getElementById('p').value.trim();
+    if (!n) return;
+    const q = new URLSearchParams({ n, s });
+    if (d) q.set('d', d);
+    if (p) q.set('p', p);
+    location.href = 'v32.html?' + q.toString();
+  };
+</script>
+</body>
+</html>
