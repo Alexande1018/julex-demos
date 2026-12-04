@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App para fidelizar clientes en barberías y peluquerías | JULEX</title>
+<meta name="description" content="JULEX ayuda a barberías y peluquerías a fidelizar a los clientes que ya tienen: sellos, tarjeta de socio, llavero NFC, agente que pide cita y Compañero que avisa de quién no vuelve. 25 €/mes + IVA.">
+<link rel="canonical" href="https://alexande1018.github.io/julex-demos/fidelizacion.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="App para fidelizar clientes en barberías y peluquerías | JULEX">
+<meta property="og:description" content="Sellos, tarjeta de socio, llavero NFC, agente y Compañero. 25 €/mes + IVA, 10 llaveros incluidos.">
+<meta property="og:url" content="https://alexande1018.github.io/julex-demos/fidelizacion.html">
+<meta property="og:image" content="https://alexande1018.github.io/julex-demos/portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<style>
+  :root{--ivory:#f7f5f0;--paper:#fdfcf9;--ink:#16170f;--ink-soft:#46473f;--muted:#606057;--line:#ded9cd;--bronze:#8a6a46;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+  *{box-sizing:border-box} body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:450;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .marca{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:-.03em;text-decoration:none;color:var(--ink)} .marca span{color:var(--bronze);font-family:var(--sans);font-size:18px;vertical-align:2px}
+  .micro{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+  main{padding:58px 0 30px}
+  .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--bronze);font-weight:700;margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.026em;margin:0;max-width:20ch}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+  h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 6px}
+  .lead{margin-top:16px;max-width:64ch;font-size:15px;color:var(--ink-soft)}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:var(--ivory);padding:13px 18px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+  .btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+  .seccion{padding:38px 0;border-top:1px solid var(--line);margin-top:38px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .card{background:var(--paper);border:1px solid var(--line);padding:16px}
+  .card p{margin:0;font-size:12.5px;color:var(--muted)}
+  .pasos{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:p}
+  .pasos li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:13px;color:var(--ink-soft);counter-increment:p}
+  .pasos li::before{content:counter(p);font-family:var(--serif);font-size:1.1rem;color:var(--bronze);line-height:1.2}
+  .precio{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+  .precio b{font-family:var(--serif);font-size:1.7rem;font-weight:400} .precio span{font-size:12px;color:var(--muted)}
+  .faq{display:grid;gap:10px;margin-top:16px}
+  .faq details{background:var(--paper);border:1px solid var(--line);padding:12px 14px}
+  .faq summary{cursor:pointer;font-weight:650;font-size:12.5px} .faq p{margin:7px 0 0;font-size:12px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:10px;line-height:1.6;color:var(--muted);margin-top:28px}
+  a{color:var(--ink)}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.precio{align-items:flex-start;flex-direction:column}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JULEX","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Agenda, cola, tarjeta de socio con sellos y llavero NFC para barberías y peluquerías.","offers":{"@type":"Offer","price":"25","priceCurrency":"EUR","description":"25 €/mes + IVA; 10 llaveros incluidos el primer mes; sin alta ni comisión por cita."}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El cliente tiene que instalar una app?","acceptedAnswer":{"@type":"Answer","text":"No. Acerca el llavero NFC al móvil o abre su enlace y ve su tarjeta y sus sellos."}},{"@type":"Question","name":"¿Hay comisión por cita?","acceptedAnswer":{"@type":"Answer","text":"No. Es una cuota mensual fija de 25 €/mes + IVA, no un porcentaje de cada cita."}},{"@type":"Question","name":"¿Puedo añadir sillas o barberos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes añadir o desactivar sillas y barberos y asignar cada cita a quien la atiende."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="marca" href="https://julex.app"><span>((</span> JULEX</a><div class="micro">Fidelización · barberías y peluquerías</div></header>
+  <main>
+    <div class="eyebrow">Sellos · agente · Compañero · sillas</div>
+    <h1>Tus clientes ya te conocen. Haz que vuelvan.</h1>
+    <p class="lead">¿Has pensado en una app para el negocio que te ayude a fidelizar a los clientes que ya tienes? JULEX reúne agenda, cola y tarjeta de socio: tus clientes suman sellos y tú ves quién no vuelve.</p>
+    <div class="acciones">
+      <a class="btn" href="solicitar.html">Pedir la demo con mi negocio</a>
+      <a class="btn sec" href="https://julex.app/alta" target="_blank" rel="noopener">Quiero empezar</a>
+      <a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/34642868261?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20fidelizaci%C3%B3n%20de%20JULEX.">Hablar por WhatsApp</a>
+    </div>
+
+    <section class="seccion">
+      <h2>Lo que hace por ti</h2>
+      <div class="grid">
+        <div class="card"><h3>Sellos que traen de vuelta</h3><p>Tarjeta de socio digital con sellos por visita y premio. El cliente ve cuánto le falta.</p></div>
+        <div class="card"><h3>Agente que pide cita</h3><p>Responde a las consultas de tu cliente y le ayuda a pedir cita, sin que tengas que estar pendiente del móvil.</p></div>
+        <div class="card"><h3>Compañero que avisa</h3><p>Te dice quién no vuelve, qué huecos se liberan, qué recordatorios enviar y qué reseñas pedir.</p></div>
+        <div class="card"><h3>Sillas y barberos</h3><p>Añade o desactiva sillas y barberos; la agenda y la cola se adaptan a quién trabaja cada día.</p></div>
+        <div class="card"><h3>Agenda y cola</h3><p>Citas, turnos y ficha del cliente en un solo sitio; sin dos libretas ni llamadas cruzadas.</p></div>
+        <div class="card"><h3>Llavero NFC</h3><p>El cliente acerca el llavero al móvil y ve su tarjeta y sus sellos. No instala nada.</p></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Cómo se empieza</h2>
+      <ol class="pasos">
+        <li>Ves la demo con el nombre de tu negocio.</li>
+        <li>Llamada de 10 minutos para ver cómo trabajáis hoy.</li>
+        <li>Alta y pago de la primera mensualidad.</li>
+        <li>Grabamos y enviamos los 10 llaveros; formación de 15 minutos.</li>
+        <li>Primera cita de prueba y seguimiento a los 7 y 30 días.</li>
+      </ol>
+    </section>
+
+    <section class="seccion">
+      <h2>Precio</h2>
+      <div class="precio">
+        <div><b>25 €/mes + IVA</b><br><span>10 llaveros incluidos el primer mes · sin alta · sin comisión por cita</span></div>
+        <a class="btn" href="solicitar.html">Ver mi demo</a>
+      </div>
+      <p class="lead" style="margin-top:12px;font-size:12px">Escaparate opcional con servicios, precios y reserva: 5 €/mes + IVA.</p>
+    </section>
+
+    <section class="seccion">
+      <h2>Preguntas rápidas</h2>
+      <div class="faq">
+        <details><summary>¿El cliente tiene que instalar una app?</summary><p>No. Acerca el llavero NFC al móvil o abre su enlace y ve su tarjeta y sus sellos.</p></details>
+        <details><summary>¿Hay comisión por cita?</summary><p>No. Es una cuota mensual fija de 25 €/mes + IVA, no un porcentaje de cada cita.</p></details>
+        <details><summary>¿Puedo añadir sillas o barberos?</summary><p>Sí. Puedes añadir o desactivar sillas y barberos y asignar cada cita a quien la atiende.</p></details>
+        <details><summary>¿Y si tengo varios locales?</summary><p>Lo vemos en la llamada; la agenda y la cola pueden separar por local o por equipo.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>JULEX · agenda, tarjeta de socio y llavero NFC · julex.app · gestionjulex@gmail.com<br>Precio con IVA no incluido; 10 llaveros incluidos el primer mes. Sin resultados garantizados.</footer>
+</div>
+</body>
+</html>
