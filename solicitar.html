@@ -64,6 +64,7 @@
         <option value="otro">Otro servicio</option>
       </select></label>
       <label>Ciudad o dirección (opcional)<input id="d" maxlength="140" placeholder="Alicante"></label>
+      <label>Correo (opcional)<input id="e" type="email" maxlength="120" placeholder="tu@negocio.com"></label>
       <label>Teléfono (opcional)<input id="p" maxlength="30" placeholder="+34 600 000 000"></label>
       <div class="acciones">
         <button class="btn" type="submit">Ver mi demo</button>
@@ -89,12 +90,14 @@
     const s = document.getElementById('s').value;
     const d = document.getElementById('d').value.trim();
     const p = document.getElementById('p').value.trim();
+    const e = document.getElementById('e').value.trim();
     if (!n) return 'https://wa.me/34642868261?text=' + encodeURIComponent('Hola, quiero saber más sobre JULEX.');
     const q = new URLSearchParams({ n, s });
     if (d) q.set('d', d);
     if (p) q.set('p', p);
+    if (e) q.set('e', e);
     const demo = 'https://alexande1018.github.io/julex-demos/v33.html?' + q.toString();
-    const msg = `Hola, quiero saber más sobre JULEX. Soy ${n} (${s}). Mi demo: ${demo}${p ? ` · Tel: ${p}` : ''}`;
+    const msg = `Hola, quiero saber más sobre JULEX. Soy ${n} (${s}). Mi demo: ${demo}${p ? ` · Tel: ${p}` : ''}${e ? ` · Correo: ${e}` : ''}`;
     return 'https://wa.me/34642868261?text=' + encodeURIComponent(msg);
   }
   wa.href = waUrl();
@@ -105,10 +108,12 @@
     const s = document.getElementById('s').value;
     const d = document.getElementById('d').value.trim();
     const p = document.getElementById('p').value.trim();
+    const e = document.getElementById('e').value.trim();
     if (!n) return;
     const q = new URLSearchParams({ n, s });
     if (d) q.set('d', d);
     if (p) q.set('p', p);
+    if (e) q.set('e', e);
     location.href = 'v33.html?' + q.toString();
   };
 </script>

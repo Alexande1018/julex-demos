@@ -361,7 +361,8 @@
   if(wa){
     const qp=new URLSearchParams(location.search);
     const tel=qp.get('p')||'';
-    const msg=`Hola, quiero saber más sobre JULEX. Soy ${nombre} (${sector}). Mi demo: ${location.href}${tel?` · Tel: ${tel}`:''}`;
+    const email=qp.get('e')||'';
+    const msg=`Hola, quiero saber más sobre JULEX. Soy ${nombre} (${sector}). Mi demo: ${location.href}${tel?` · Tel: ${tel}`:''}${email?` · Correo: ${email}`:''}`;
     wa.href='https://wa.me/34642868261?text='+encodeURIComponent(msg);
     const bar=document.getElementById('wa-bar'); if(bar) bar.href=wa.href;
   }
