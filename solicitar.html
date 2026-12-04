@@ -84,7 +84,21 @@
 </div>
 <script>
   const wa = document.getElementById('wa');
-  wa.href = 'https://wa.me/34642868261?text=' + encodeURIComponent('Hola, quiero saber más sobre JULEX.');
+  function waUrl() {
+    const n = document.getElementById('n').value.trim();
+    const s = document.getElementById('s').value;
+    const d = document.getElementById('d').value.trim();
+    const p = document.getElementById('p').value.trim();
+    if (!n) return 'https://wa.me/34642868261?text=' + encodeURIComponent('Hola, quiero saber más sobre JULEX.');
+    const q = new URLSearchParams({ n, s });
+    if (d) q.set('d', d);
+    if (p) q.set('p', p);
+    const demo = 'https://alexande1018.github.io/julex-demos/v33.html?' + q.toString();
+    const msg = `Hola, quiero saber más sobre JULEX. Soy ${n} (${s}). Mi demo: ${demo}${p ? ` · Tel: ${p}` : ''}`;
+    return 'https://wa.me/34642868261?text=' + encodeURIComponent(msg);
+  }
+  wa.href = waUrl();
+  document.getElementById('form').addEventListener('input', () => { wa.href = waUrl(); });
   document.getElementById('form').onsubmit = (e) => {
     e.preventDefault();
     const n = document.getElementById('n').value.trim();
@@ -95,7 +109,7 @@
     const q = new URLSearchParams({ n, s });
     if (d) q.set('d', d);
     if (p) q.set('p', p);
-    location.href = 'v32.html?' + q.toString();
+    location.href = 'v33.html?' + q.toString();
   };
 </script>
 </body>
