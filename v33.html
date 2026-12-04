@@ -125,7 +125,10 @@
   .cierre p{max-width:55ch;margin:0 auto 22px;color:var(--muted);font-size:13px;line-height:1.7}
   footer{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;line-height:1.6;color:var(--faint)}
   footer b{color:var(--ink-soft)}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ivory);padding:10px 16px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+  .wa-bar{position:fixed;right:18px;bottom:18px;z-index:45;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--ivory);padding:11px 15px;font-size:10.5px;letter-spacing:.02em;text-decoration:none;box-shadow:0 12px 30px -12px rgba(22,23,15,.5)}
+  .wa-bar b{font-weight:700}
+  @media(max-width:600px){.wa-bar{left:12px;right:12px;bottom:12px;justify-content:center;padding:12px 14px}}
+  .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ivory);padding:10px 16px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
   @media(max-width:900px){
     .hero{grid-template-columns:1fr;gap:34px;padding-top:30px}
@@ -298,6 +301,7 @@
     <div>JULEX · agenda, tarjeta de socio y llavero NFC<br><a href="https://julex.app" style="color:var(--clay)">julex.app</a></div>
   </footer>
 </div>
+<a class="wa-bar" id="wa-bar" href="#" target="_blank" rel="noopener">¿Quieres que te llame? <b>Hablar por WhatsApp</b></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -359,6 +363,7 @@
     const tel=qp.get('p')||'';
     const msg=`Hola, quiero saber más sobre JULEX. Soy ${nombre} (${sector}). Mi demo: ${location.href}${tel?` · Tel: ${tel}`:''}`;
     wa.href='https://wa.me/34642868261?text='+encodeURIComponent(msg);
+    const bar=document.getElementById('wa-bar'); if(bar) bar.href=wa.href;
   }
   document.title = 'Demostración JULEX · ' + nombre;
   if (direccion || telefono) {
