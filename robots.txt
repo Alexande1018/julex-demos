@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexande1018.github.io/julex-demos/sitemap.xml
