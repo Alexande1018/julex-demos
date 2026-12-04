@@ -280,7 +280,7 @@
     <div class="linea"><b>25 €/mes + IVA</b> · 10 llaveros NFC incluidos · sin alta · sin comisión por cita.</div>
     <div class="acciones" style="margin-top:0">
       <a class="btn" href="https://julex.app/alta">Quiero probarlo</a>
-      <a class="btn sec" id="wa-alexander" href="https://wa.me/34642868261?text=Hola%20Alexander%2C%20he%20visto%20la%20demo%20de%20JULEX%20y%20quiero%20probarlo." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      <a class="btn sec" id="wa-alexander" href="https://wa.me/34642868261?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20JULEX.%0ADemo%3A%20https%3A%2F%2Falexande1018.github.io%2Fjulex-demos%2Fsolicitar.html" target="_blank" rel="noopener">Hablar por WhatsApp</a>
     </div>
   </section>
 
@@ -354,7 +354,7 @@
   const set = (id,txt) => { const el=document.getElementById(id); if(el) el.textContent=txt; };
   ['aviso-nombre','cab-nombre','eyebrow-nombre','tel-nombre','nota-nombre','card-negocio','panel-negocio','pie-nombre'].forEach(id=>set(id,nombre));
   const wa=document.getElementById('wa-alexander');
-  if(wa) wa.href='https://wa.me/34642868261?text='+encodeURIComponent(`Hola Alexander, he visto la demo de JULEX para ${nombre} y quiero saber cómo probarlo.`);
+  if(wa) wa.href='https://wa.me/34642868261?text='+encodeURIComponent('Hola, quiero saber más sobre JULEX.\nDemo: https://alexande1018.github.io/julex-demos/solicitar.html');
   document.title = 'Demostración JULEX · ' + nombre;
   if (direccion || telefono) {
     const d = document.querySelector('.der');
