@@ -102,18 +102,18 @@
   }
   wa.href = waUrl();
   document.getElementById('form').addEventListener('input', () => { wa.href = waUrl(); });
-  document.getElementById('form').onsubmit = (e) => {
-    e.preventDefault();
+  document.getElementById('form').onsubmit = (ev) => {
+    ev.preventDefault();
     const n = document.getElementById('n').value.trim();
     const s = document.getElementById('s').value;
     const d = document.getElementById('d').value.trim();
     const p = document.getElementById('p').value.trim();
-    const e = document.getElementById('e').value.trim();
+    const correo = document.getElementById('e').value.trim();
     if (!n) return;
     const q = new URLSearchParams({ n, s });
     if (d) q.set('d', d);
     if (p) q.set('p', p);
-    if (e) q.set('e', e);
+    if (correo) q.set('e', correo);
     location.href = 'v33.html?' + q.toString();
   };
 </script>
